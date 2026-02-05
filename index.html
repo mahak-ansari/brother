@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Brother 💙</title>
+
+<style>
+/* ===== STAR SHOWER BACKGROUND ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-image: url("b0668f33-9007-47b1-b5c4-9cca98acc841.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(transparent, white);
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(110vh); }
+}
+
+/* ===== CARDS ===== */
+.card {
+    width: 460px;
+    padding: 30px;
+    background: rgba(234,255,183,0.95);
+    border-radius: 18px;
+    text-align: center;
+    position: absolute;
+    display: none;
+    box-shadow: 0 0 40px rgba(255,107,203,.6);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.loading-page { display: block; background: white; font-size: 22px; }
+
+button {
+    margin-top: 22px;
+    padding: 12px 24px;
+    border: none;
+    background: #ff6bcb;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,107,203,.7);
+}
+
+.poetry {
+    display: none;
+    margin-top: 18px;
+    font-style: italic;
+    color: #333;
+}
+
+/* ===== CUBE PAGE ===== */
+.cube-page {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* ✅ Slightly smaller cube */
+.scene {
+    width: 300px;
+    height: 300px;
+    margin: auto;
+    perspective: 1200px;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotateCube 22s infinite ease-in-out;
+}
+
+/* ✅ Original-style smooth rotation (top & bottom visible) */
+.front { transform: rotateY(0deg) translateZ(140px); } .back { transform: rotateY(180deg) translateZ(140px); } .right { transform: rotateY(90deg) translateZ(140px); } .left { transform: rotateY(-90deg) translateZ(140px); } .top { transform: rotateX(90deg) translateZ(140px); } .bottom { transform: rotateX(-90deg) translateZ(140px); } @keyframes rotateCube { 0% { transform: rotateX(0deg) rotateY(0deg); } 20% { transform: rotateY(90deg); } 40% { transform: rotateY(180deg); } 60% { transform: rotateY(270deg); } 80% { transform: rotateX(90deg); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
+
+
+.face {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid rgba(255,255,255,.6);
+    animation: cubeGlow 7s ease-in-out infinite alternate;
+}
+
+/* ✅ Correct depth so ALL 6 photos show */
+/* .front  { transform: rotateY(0deg) translateZ(150px); }
+.back   { transform: rotateY(180deg) translateZ(150px); }
+.right  { transform: rotateY(90deg) translateZ(150px); }
+.left   { transform: rotateY(-90deg) translateZ(150px); }
+.top    { transform: rotateX(90deg) translateZ(150px); }
+.bottom { transform: rotateX(-90deg) translateZ(150px); } */
+
+/* ===== GLOW ===== */
+@keyframes cubeGlow {
+    0% {
+        box-shadow: 0 0 40px rgba(120,255,200,.9),
+                    0 0 80px rgba(100,200,255,.6);
+    }
+    50% {
+        box-shadow: 0 0 60px rgba(150,120,255,1),
+                    0 0 100px rgba(120,180,255,.8);
+    }
+    100% {
+        box-shadow: 0 0 50px rgba(100,255,180,1),
+                    0 0 90px rgba(80,200,255,.7);
+    }
+}
+
+/* ===== AURORA TEXT ===== */
+.cube-title {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 20px;
+    text-shadow:
+        0 0 10px #6affc9,
+        0 0 25px #4ddcff,
+        0 0 45px #7b7bff;
+}
+
+.cube-text {
+    margin-top: 25px;
+    font-size: 18px;
+    color: white;
+    text-shadow:
+        0 0 10px rgba(120,255,200,.8),
+        0 0 25px rgba(100,180,255,.9);
+}
+
+/* fireworks */
+
+.fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform: scale(0.2); opacity: 1; }
+    to { transform: scale(8); opacity: 0; }
+}
+
+
+/* Overlay */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+}
+
+/* ===== STARS ===== */
+
+.stars {
+    position: fixed;
+    inset: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(transparent, white);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(110vh); }
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+    <div class="stars"></div>
+<div class="bg-overlay"></div>
+<div class="fireworks"></div>
+
+
+    <div><img src="image/aurora.webp" alt=""></div>
+
+<div class="stars"></div>
+
+<div class="card loading-page">
+    Preparing something special for the best brother ever…
+</div>
+
+<div class="card countdown-page">
+    <h1 id="countdown"></h1>
+</div>
+
+<div class="card unlock-page">
+    <h1>It’s time, champ 💪</h1>
+    <button id="unlock">Open Surprise 🎁</button>
+</div>
+
+<div class="card birthday-page">
+    <h1>Happy Birthday, Brother 🎉</h1>
+    <div id="typing"></div>
+
+    <img
+        id="cakeImage"
+        src="https://superbwishes.com/wp-content/uploads/2022/08/Happy-Birthday-GIFs-4-811x1024.gif"
+        style="display:none;width:260px;margin:20px auto;"
+    >
+
+    <button id="toPoem" style="display:none;">A Few Words From Me 💙</button>
+</div>
+
+<div class="card letter-page">
+    <h1>For My Brother</h1>
+
+    <div class="poetry">💙 You’ve always stood by me — not because you had to, but because that’s who you are.</div>
+    <div class="poetry">💙 Your strength gives confidence, and your kindness earns respect wherever you go.</div>
+    <div class="poetry">💙 No matter how far life takes us, you’ll always be my brother and my pride.</div>
+
+    <button id="finalBtn" style="display:none;">One More Thing 🎂</button>
+</div>
+
+<div class="card cube-page">
+    <h1 class="cube-title">Always Proud of You 💙</h1>
+
+    <div class="scene">
+        <div class="cube">
+            <div class="face front"  style="background-image:url('image/bhai2.jpeg')"></div>
+            <div class="face back"   style="background-image:url('image/bhai7.jpeg')"></div>
+            <div class="face right"  style="background-image:url('image/bhai3.jpeg')"></div>
+            <div class="face left"   style="background-image:url('image/bhai4.jpeg')"></div>
+            <div class="face top"    style="background-image:url('image/bhai6.jpeg')"></div>
+            <div class="face bottom" style="background-image:url('image/bhai5.jpeg')"></div>
+        </div>
+    </div>
+
+    <p class="cube-text">
+        No matter where life takes you,<br>
+        you’ll always have my support.
+    </p>
+</div>
+
+<script>
+/* STARS */
+const stars = document.querySelector('.stars');
+for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDuration = 2 + Math.random() * 3 + 's';
+    stars.appendChild(s);
+}
+
+/* PAGE FLOW */
+const cards = document.querySelectorAll('.card');
+const loading = cards[0],
+      countdownPage = cards[1],
+      unlockPage = cards[2],
+      birthdayPage = cards[3],
+      letterPage = cards[4],
+      cubePage = cards[5];
+
+setTimeout(() => {
+    loading.style.display = 'none';
+    countdownPage.style.display = 'block';
+    let c = 3;
+    const t = setInterval(() => {
+        document.getElementById('countdown').innerText = c--;
+        if (c < 0) {
+            clearInterval(t);
+            countdownPage.style.display = 'none';
+            unlockPage.style.display = 'block';
+        }
+    }, 1000);
+}, 2000);
+
+document.getElementById('unlock').onclick = () => {
+    unlockPage.style.display = 'none';
+    birthdayPage.style.display = 'block';
+    typeText();
+};
+
+const text = [
+"You’ve always been more than a brother — you’ve been a friend, a guide, and my strength.",
+"Your hard work, kindness, and courage inspire everyone around you.",
+"Today is a reminder of how proud I am to call you my brother."
+];
+
+let i = 0, j = 0, output = '';
+function typeText() {
+    if (i < text.length) {
+        if (j < text[i].length) {
+            output += text[i][j++];
+            document.getElementById('typing').innerHTML = output;
+            setTimeout(typeText, 45);
+        } else {
+            output += "<br><br>";
+            j = 0; i++;
+            setTimeout(typeText, 600);
+        }
+    } else {
+        document.getElementById('cakeImage').style.display = "block";
+        setTimeout(() => {
+            document.getElementById('toPoem').style.display = 'inline-block';
+        }, 2200);
+    }
+}
+
+document.getElementById('toPoem').onclick = () => {
+    birthdayPage.style.display = 'none';
+    letterPage.style.display = 'block';
+};
+
+const poems = document.querySelectorAll('.poetry');
+let p = 0;
+letterPage.onclick = () => {
+    if (p < poems.length) {
+        poems[p++].style.display = 'block';
+        if (p === poems.length)
+            document.getElementById('finalBtn').style.display = 'inline-block';
+    }
+};
+
+document.getElementById('finalBtn').onclick = () => {
+    letterPage.style.display = 'none';
+    cubePage.style.display = 'block';
+};
+
+/* FIREWORKS */
+const fireworks = document.querySelector('.fireworks');
+
+function launchFirework() {
+    const fw = document.createElement('div');
+    fw.className = 'firework';
+
+    const colors = ['#6affc9', '#4ddcff', '#7b7bff', '#ffb6ff'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    fw.style.left = Math.random() * 100 + '%';
+    fw.style.top = Math.random() * 60 + '%';
+
+    fw.style.boxShadow = `
+        0 -20px ${color},
+        20px 0 ${color},
+        0 20px ${color},
+        -20px 0 ${color},
+        14px -14px ${color},
+        -14px -14px ${color},
+        14px 14px ${color},
+        -14px 14px ${color}
+    `;
+
+    fireworks.appendChild(fw);
+
+    setTimeout(() => fw.remove(), 1500);
+}
+
+/* Launch fireworks gently */
+setInterval(launchFirework, 900);
+
+</script>
+
+</body>
+</html>
